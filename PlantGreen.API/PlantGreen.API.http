@@ -1,0 +1,6 @@
+@PlantGreen.API_HostAddress = http://localhost:5199
+
+GET {{PlantGreen.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

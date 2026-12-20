@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PlantGreen.API/PlantGreen.API.csproj"/>
+  <Project Path="PlantGreen.Domain/PlantGreen.Domain.csproj"/>
+  <Project Path="PlantGreen.Infrastructure/PlantGreen.Infrastructure.csproj"/>
+  <Project Path="PlantGreen.Application/PlantGreen.Application.csproj"/>
+</Solution>
