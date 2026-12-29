@@ -1,12 +1,9 @@
-using PlantGreen.Application.Interfaces;
+using MongoDB.Driver;
+using PlantGreen.Application.Interfaces.Repositories;
 using PlantGreen.Domain.Entities;
-using PlantGreen.Infrastructure.Persistence;
 
 namespace PlantGreen.Infrastructure.Implementations;
 
-public class ProductRepository : GenericRepository<Product>, IProductRepository
+public class ProductRepository(IMongoDatabase _db) : GenericRepository<Product>(_db, "Product"), IProductRepository
 {
-    public ProductRepository(AppDbContext _context) : base(_context)
-    {
-    }
 }

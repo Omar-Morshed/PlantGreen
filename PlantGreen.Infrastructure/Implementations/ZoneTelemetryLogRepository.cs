@@ -1,12 +1,11 @@
-using PlantGreen.Application.Interfaces;
+using MongoDB.Driver;
+using PlantGreen.Application.Interfaces.Repositories;
 using PlantGreen.Domain.Entities;
-using PlantGreen.Infrastructure.Persistence;
 
 namespace PlantGreen.Infrastructure.Implementations;
 
-public class ZoneTelemetryLogRepository : GenericRepository<ZoneTelemetryLog>, IZoneTelemetryLogRepository
+public class ZoneTelemetryLogRepository(IMongoDatabase _db) : 
+    GenericRepository<ZoneTelemetryLog>(_db, "TelemetryLog"),
+    IZoneTelemetryLogRepository
 {
-    public ZoneTelemetryLogRepository(AppDbContext _context) : base(_context)
-    {
-    }
 }

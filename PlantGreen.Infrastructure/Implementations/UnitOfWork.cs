@@ -1,11 +1,12 @@
-using PlantGreen.Application.Interfaces;
+using MongoDB.Driver;
+using PlantGreen.Application.Interfaces.Repositories;
 using PlantGreen.Infrastructure.Persistence;
 
 namespace PlantGreen.Infrastructure.Implementations;
 
 public class UnitOfWork : IUnitOfWork
 {
-    private readonly AppDbContext _context;
+    private readonly IMongoDatabase _db;
     public IFarmRepository FarmRepository { get; private set; }
 
     public IZoneRepository ZoneRepository { get; private set; }
@@ -20,25 +21,25 @@ public class UnitOfWork : IUnitOfWork
 
     public IAlertRepository AlertRepository { get; private set; }
 
-    public UnitOfWork(AppDbContext context)
+    public UnitOfWork(IMongoDatabase db)
     {
-        _context = context;
-        FarmRepository = new FarmRepository(context);
-        ZoneRepository = new ZoneRepository(context);
-        EdgeNodeRepository = new EdgeNodeRepository(context);
-        ProductRepository = new ProductRepository(context);
-        OrderRepository = new OrderRepository(context);
-        ZoneTelemetryLogRepository = new ZoneTelemetryLogRepository(context);
-        AlertRepository = new AlertRepository(context);
+        _db = db;
+        FarmRepository = new FarmRepository(_db);
+        ZoneRepository = new ZoneRepository(_db);
+        EdgeNodeRepository = new EdgeNodeRepository(_db);
+        ProductRepository = new ProductRepository(_db);
+        OrderRepository = new OrderRepository(_db);
+        ZoneTelemetryLogRepository = new ZoneTelemetryLogRepository(_db);
+        AlertRepository = new AlertRepository(_db);
     }
 
-    public Task<int> CompleteAsync(CancellationToken cancellationToken = default)
+    /* public Task<int> CompleteAsync(CancellationToken cancellationToken = default)
     {
-        return _context.SaveChangesAsync(cancellationToken);
+        return _db.SaveChangesAsync(cancellationToken);
     }
 
     public void Dispose()
     {
-        _context.Dispose();
-    }
+        _db.Dispose();
+    } */
 }

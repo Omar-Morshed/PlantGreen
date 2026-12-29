@@ -1,25 +1,29 @@
-using System;
-using System.Xml.Serialization;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using PlantGreen.Application.Interfaces;
+using MongoDB.Driver;
+using PlantGreen.Application.Interfaces.Repositories;
 using PlantGreen.Infrastructure.Implementations;
-using PlantGreen.Infrastructure.Persistence;
 
 namespace PlantGreen.Infrastructure;
 
 public static class DependencyInjection
 {
     public static void AddInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration)
+        this IServiceCollection services)
     {
-        services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+        /* services.AddDbContext<AppDbContext>(options =>
+            options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"))); */
+        services.AddSingleton<IMongoDatabase>(sp =>
+        {
+            var config = sp.GetRequiredService<IConfiguration>();
+            var connectionString = config["MongoDbSettings:ConnectionString"];
+            var dbName = config["MongoDbSettings:DatabaseName"];
 
-        services.AddIdentityCore<AppDbContext>(options =>
+            var client = new MongoClient(connectionString);
+            return client.GetDatabase(dbName);
+        });
+
+        /* services.AddIdentityCore<AppDbContext>(options =>
         {
             options.Password.RequiredLength = 8;
             options.Password.RequireNonAlphanumeric = true;
@@ -27,7 +31,7 @@ public static class DependencyInjection
             options.User.RequireUniqueEmail = true;
         })
         .AddRoles<IdentityRole<int>>()
-        .AddEntityFrameworkStores<AppDbContext>();
+        .AddEntityFrameworkStores<AppDbContext>(); */
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
     }

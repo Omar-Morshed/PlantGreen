@@ -1,12 +1,9 @@
-using PlantGreen.Application.Interfaces;
+using MongoDB.Driver;
+using PlantGreen.Application.Interfaces.Repositories;
 using PlantGreen.Domain.Entities;
-using PlantGreen.Infrastructure.Persistence;
 
 namespace PlantGreen.Infrastructure.Implementations;
 
-public class AlertRepository : GenericRepository<Alert>, IAlertRepository
+public class AlertRepository(IMongoDatabase _db) : GenericRepository<Alert>(_db, "Alert"), IAlertRepository
 {
-    public AlertRepository(AppDbContext _context) : base(_context)
-    {
-    }
 }

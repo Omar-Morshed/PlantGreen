@@ -1,6 +1,6 @@
-namespace PlantGreen.Application.Interfaces;
+namespace PlantGreen.Application.Interfaces.Repositories;
 
-public interface IUnitOfWork : IDisposable
+public interface IUnitOfWork
 {
     public IFarmRepository FarmRepository { get; }
     public IZoneRepository ZoneRepository { get; }
@@ -11,5 +11,5 @@ public interface IUnitOfWork : IDisposable
     public IZoneTelemetryLogRepository ZoneTelemetryLogRepository { get; }
     public IAlertRepository AlertRepository { get; }
 
-    Task<int> CompleteAsync(CancellationToken cancellationToken = default);
+    // Task<int> CompleteAsync(CancellationToken cancellationToken = default);
 }

@@ -1,12 +1,10 @@
-using PlantGreen.Application.Interfaces;
+using MongoDB.Driver;
+using PlantGreen.Application.Interfaces.Repositories;
 using PlantGreen.Domain.Entities;
 using PlantGreen.Infrastructure.Persistence;
 
 namespace PlantGreen.Infrastructure.Implementations;
 
-public class ZoneRepository : GenericRepository<Zone>, IZoneRepository
+public class ZoneRepository(IMongoDatabase _db) : GenericRepository<Zone>(_db, "Zone"), IZoneRepository
 {
-    public ZoneRepository(AppDbContext _context) : base(_context)
-    {
-    }
 }
